@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>...</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: monospace;
+      margin: 0;
+    }
+
+    #title {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: red;
+      font-size: 20px;
+    }
+
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    input {
+      background: white;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    a {
+      color: white;
+      margin-top: 20px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="title">VOICE OF THE FRAGMENT</div>
+
+<div class="center" id="page1">
+  <input type="password" id="pass1" placeholder="enter password">
+</div>
+
+<div class="center" id="page2" style="display:none;">
+  <p>fragment accepted</p>
+  <input type="password" id="pass2" placeholder="enter password">
+  <a href="YOUR_GOOGLE_DOC_LINK_HERE" target="_blank">[access file]</a>
+</div>
+
+<script>
+  document.getElementById("pass1").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      if (this.value.toLowerCase() === "corrupt") {
+        document.getElementById("page1").style.display = "none";
+        document.getElementById("page2").style.display = "flex";
+      }
+    }
+  });
+
+  document.getElementById("pass2").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      if (this.value.toLowerCase() === "aftermath") {
+        window.open("YOUR_GOOGLE_DOC_LINK_HERE", "_blank");
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
